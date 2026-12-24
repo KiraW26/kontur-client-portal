@@ -1,0 +1,10 @@
+# Include only the files needed to build the portal image.
+**
+!Dockerfile
+!server.py
+!web/
+!web/index.html
+!web/app.js
+!web/style.css
+!web/operator.html
+!web/operator.js
