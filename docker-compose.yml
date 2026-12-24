@@ -1,0 +1,12 @@
+services:
+  portal:
+    build: .
+    ports:
+      - "127.0.0.1:8775:8775"
+    volumes:
+      - ./runtime:/app/runtime
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8775/api/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
